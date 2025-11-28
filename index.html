@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albert Einstein - Científico</title>
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 20px 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Biografía */
+        .biografia {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .biografia h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .bio-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        /* AQUÍ VA LA IMAGEN DEL CIENTÍFICO */
+        .bio-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .bio-text h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .bio-text p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Aportes */
+        .aportes {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .aportes h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .aportes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .aporte-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .aporte-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* AQUÍ VAN LAS IMÁGENES DE LOS APORTES */
+        .card-icon img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 8px;
+        }
+
+        .aporte-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .aporte-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Galería */
+        .galeria {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .galeria h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            text-align: center;
+        }
+
+        /* AQUÍ VAN LAS IMÁGENES DE LA GALERÍA */
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item p {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Contacto */
+        .contacto {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .contacto h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .bio-content {
+                grid-template-columns: 1fr;
+            }
+
+            .aportes-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Albert Einstein</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#biografia">Biografía</a></li>
+                <li><a href="#aportes">Aportes</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Albert Einstein</h1>
+            <p class="subtitle">Físico Teórico y Premio Nobel</p>
+            <p class="hero-description">"La imaginación es más importante que el conocimiento"</p>
+            <a href="#biografia" class="btn-primary">Conocer más</a>
+        </div>
+    </section>
+
+    <section id="biografia" class="biografia">
+        <div class="container">
+            <h2>Biografía</h2>
+            <div class="bio-content">
+                <div class="bio-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKC_s12uV-zr2allQi8SFARDodx8iqiXNqtyDoTzmHuT4Xe78sU_SlRloGhkrlctUpf1L11J3ovAcNrxRjQ_37eefjDFkdO4jOTGQufDawEA&s=10" alt="Albert Einstein">
+                </div>
+                <div class="bio-text">
+                    <h3>Vida y Obra</h3>
+                    <p><strong>Nacimiento:</strong> 14 de marzo de 1879, Ulm, Alemania</p>
+                    <p><strong>Fallecimiento:</strong> 18 de abril de 1955, Princeton, Estados Unidos</p>
+                    <p>Albert Einstein fue un físico alemán de origen judío, nacionalizado después suizo, austriaco y estadounidense. Es considerado el científico más importante, conocido y popular del siglo XX.</p>
+                    <p>En 1905, cuando era un joven físico desconocido, empleado en la Oficina de Patentes de Berna, publicó su teoría de la relatividad especial. En ella incorporó, en un marco teórico simple, fundamentado en postulados físicos sencillos, conceptos y fenómenos estudiados antes por Henri Poincaré y Hendrik Lorentz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="aportes" class="aportes">
+        <div class="container">
+            <h2>Principales Aportes Científicos</h2>
+            <div class="aportes-grid">
+                <div class="aporte-card">
+                    <div class="card-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn4AUz6JVvRTBVofhGrwCDFoArRq82Y6pgdg&s" alt="">
+                        E=mc²
+                    </div>
+                    <h3>Teoría de la Relatividad</h3>
+                    <p>Revolucionó nuestra comprensión del espacio, tiempo y gravedad. La famosa ecuación E=mc² establece la equivalencia entre masa y energía.</p>
+                </div>
+                <div class="aporte-card">
+                    <div class="card-icon">
+                        
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVoNwMDTH3Lbn82iQh2zTzZpWjXHFWLlsF9A&s" alt="">
+                    </div>
+                    <h3>Efecto Fotoeléctrico</h3>
+                    <p>Explicación del efecto fotoeléctrico que le valió el Premio Nobel de Física en 1921 y sentó las bases de la mecánica cuántica.</p>
+                </div>
+                <div class="aporte-card">
+                    <div class="card-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsCP48GVXnqEf80oJtwFRoH-N1Yt7rvxKFUg&s" alt="">
+                    </div>
+                    <h3>Cosmología</h3>
+                    <p>Sus ecuaciones de campo permitieron el desarrollo de la cosmología moderna y la comprensión del universo en expansión.</p>
+                </div>
+                <div class="aporte-card">
+                    <div class="card-icon">
+                        <img src="https://thumbs.dreamstime.com/z/%C3%A1tomo-con-imagen-de-einstein-color-icono-la-ciencia-albert-186340761.jpg" alt="">
+                    </div>
+                    <h3>Movimiento Browniano</h3>
+                    <p>Demostró la existencia de átomos y moléculas mediante el análisis matemático del movimiento browniano.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2>Galería</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLfsPk9a0qzI_JURYN-jRi0bIJopn0zqi4Xg&s" alt="Einstein joven">
+                    <p>Einstein joven</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzlGgHtQtoDSgXsvjNgf48G6sQBO1zVpju1Q&s" alt="Premio Nobel 1921">
+                    <p>Premio Nobel 1921</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://thumbs.dreamstime.com/z/einstein-tecnolog-ciencia-cient-fico-inteligencia-imagen-compuesta-que-representa-albert-como-cient%C3%ADfico-en-un-laboratorio-de-146873365.jpg" alt="En su laboratorio">
+                    <p>En su laboratorio</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSki_ctW-np_yI48DIdBi_vKdiVShoyltiLEg&s" alt="Conferencias">
+                    <p>Conferencias</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>2025 Albert Einstein</p>
+            <p> CSS</p>
+        </div>
+    </footer>
+</body>
+</html>
